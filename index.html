@@ -1,0 +1,117 @@
+# Hibo30<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hiba ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff4d6d, #ffb6c1); /* red & pink */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+  .container {
+    text-align: center;
+    z-index: 1;
+    color: white;
+    text-shadow: 1px 1px 2px #000;
+  }
+  h1 {
+    font-size: 4em;
+    margin-bottom: 0.5em;
+  }
+  p {
+    font-size: 1.2em;
+    margin: 0.3em 0;
+  }
+  button {
+    background: #ff2d95;
+    color: white;
+    padding: 12px 24px;
+    font-size: 1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+  button:hover {
+    background: #ff57b0;
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    display: none;
+  }
+
+  /* Floating cakes */
+  .cake {
+    position: absolute;
+    font-size: 2em;
+    animation: floatUp 6s linear infinite;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(100vh) scale(1);}
+    50% {transform: translateY(50vh) scale(1.2);}
+    100% {transform: translateY(-10vh) scale(1);}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Happy Birthday Hiba 🎉</h1>
+  <p>On September 30, you turn 22 💖</p>
+  <button onclick="showMessage()">Click for a surprise 🎁</button>
+  <div id="message">
+    I love you more than words can say 💕<br>
+    You are the best thing that ever happened to me 💫
+  </div>
+  <p id="countdown"></p>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Show message & play music
+  function showMessage() {
+    document.getElementById('message').style.display = 'block';
+    document.getElementById('music').play();
+  }
+
+  // Countdown
+  const countdownElement = document.getElementById('countdown');
+  const birthday = new Date('September 30, 2026 00:00:00').getTime();
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = birthday - now;
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+    countdownElement.innerHTML = `Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+
+  // Floating cakes
+  function createCake() {
+    const cake = document.createElement('div');
+    cake.className = 'cake';
+    cake.style.left = Math.random() * window.innerWidth + 'px';
+    cake.innerHTML = '🎂';
+    document.body.appendChild(cake);
+    setTimeout(() => cake.remove(), 6000);
+  }
+  setInterval(createCake, 500);
+</script>
+
+</body>
+</html>
